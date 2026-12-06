@@ -1,0 +1,39 @@
+name: 报告问题或纠错 / Report a correction
+description: 条目说明、链接、平台或状态需要更新 / Fix information, links, platforms or status
+title: "[Correction] "
+body:
+  - type: markdown
+    attributes:
+      value: "提交内容公开可见。请只填写公开证据，不要提供密码、令牌或私人聊天。 / This report is public. Include public evidence only, never credentials or private chats."
+  - type: input
+    id: resource
+    attributes:
+      label: 条目名称或页面链接 / Resource name or page URL
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: 问题类型 / Type
+      options:
+        - 链接异常 / Link issue
+        - 平台或前置条件 / Platform or requirements
+        - 上游发布或归档状态 / Release or archive status
+        - 翻译、描述或作者归属 / Translation, description or attribution
+        - 网站功能或无障碍 / Site function or accessibility
+        - 其他 / Other
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: 当前问题与建议修改 / Problem and suggested correction
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 公开依据 / Public evidence
+      description: 可附原仓库文档、发布页、失效链接或不含私人信息的截图。 / Link documentation, releases or screenshots without private information.
+    validations:
+      required: true

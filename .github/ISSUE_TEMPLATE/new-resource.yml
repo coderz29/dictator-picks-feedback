@@ -1,0 +1,51 @@
+name: 提交资源 / Suggest a resource
+description: 推荐现有 Dictator 社区资源 / Suggest an existing community resource
+title: "[Resource] "
+body:
+  - type: markdown
+    attributes:
+      value: "感谢分享。请提供原作者公开链接；本表单公开可见，请勿填写密码、令牌或私人聊天。 / Please link to the original author. Submissions are public; do not include credentials or private chats."
+  - type: input
+    id: name
+    attributes:
+      label: 资源名称 / Resource name
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: 原作者链接 / Original source URL
+      placeholder: https://github.com/owner/project
+    validations:
+      required: true
+  - type: textarea
+    id: purpose
+    attributes:
+      label: 用途与 Dictator 的关系 / Purpose and connection to Dictator
+      description: 请说明能解决什么问题，以及原作者如何说明其 Dictator 支持。
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: 适用平台 / Platform
+      multiple: true
+      options:
+        - macOS
+        - Windows
+        - Linux
+        - 其他或待确认 / Other or unconfirmed
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 前置条件、发布状态及演示来源 / Requirements, release status and demo source
+      description: 可附原作者文档或演示链接；请区分文档核对和实际运行。
+  - type: checkboxes
+    id: public-source
+    attributes:
+      label: 确认 / Confirmation
+      options:
+        - label: 我提交的是可公开访问的现有资源，并保留原作者归属。 / This is a publicly accessible resource with original attribution.
+          required: true
